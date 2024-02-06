@@ -1,6 +1,5 @@
-Calculation of models provided in 'awsmodels.ts':
-
-
+*Calculation of models provided in 'awsmodels.ts':*
+<code>
 ┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
 │                                              1) Singletons                                             │
 └────────────────────────────────────────────────────────────────────────────────────────────────────────┘
@@ -289,3 +288,5 @@ Model 4.5: Cloudfront, S3 (staic hosting), API-Gateway, Lambda, DynamoDB, 2 Regi
   Availability: 99.999096 %
   Outage      : 285.3 s/year
   Outage      : 4 mins, 45.3 secs / year
+
+</code>
