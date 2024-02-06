@@ -1,0 +1,291 @@
+Calculation of models provided in 'awsmodels.ts':
+
+
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                              1) Singletons                                             │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ 
+Model 1.1: EC2
+  Availability: 99.5 %
+  Outage      : 157784.8 s/year
+  Outage      : 1 days, 19 hours, 49 mins, 44.8 secs / year
+ 
+Model 1.2: IGW
+  Availability: 99.9 %
+  Outage      : 31557 s/year
+  Outage      : 8 hours, 45 mins, 57 secs / year
+ 
+Model 1.3: Route53, IGW, ELB (MultiAZ)
+  Availability: 99.980001 %
+  Outage      : 6311.1 s/year
+  Outage      : 1 hours, 45 mins, 11.1 secs / year
+
+Comparison:
+
+1.1 EC2.......................  █████                                                           99.5 %
+1.2 IGW.......................  ██████████████████████████████████████████████████              99.9 %
+1.3 IGW ELB...................  ████████████████████████████████████████████████████████████    99.98 %
+
+
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                      2) Public Webserver with EC2                                      │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ 
+Model 2.1: IGW, EC2 with EBS.gp2, Single-AZ
+  Availability: 99.102497 %
+  Outage      : 283224.5 s/year
+  Outage      : 3 days, 6 hours, 40 mins, 24.5 secs / year
+ 
+Model 2.2: IGW, EC2 with EBS.io2, Single-AZ
+  Availability: 99.300106 %
+  Outage      : 220865.1 s/year
+  Outage      : 2 days, 13 hours, 21 mins, 5.1 secs / year
+ 
+Model 2.3: IGW, EC2 with EBS.gp2, EFS, Single-AZ
+  Availability: 99.092587 %
+  Outage      : 286351.9 s/year
+  Outage      : 3 days, 7 hours, 32 mins, 31.9 secs / year
+ 
+Model 2.4: ELB, 2x EC2 with EBS.gp3, 2 AZ (Multi-AZ)
+  Availability: 99.973629 %
+  Outage      : 8321.7 s/year
+  Outage      : 2 hours, 18 mins, 41.7 secs / year
+ 
+Model 2.5: ELB, 2x EC2 with EBS.io2, 2 AZ (Multi-AZ)
+  Availability: 99.976396 %
+  Outage      : 7448.8 s/year
+  Outage      : 2 hours, 4 mins, 8.8 secs / year
+ 
+Model 2.6: ELB, 3x EC2 with EBS.gp3, 3 AZ (Multi-AZ)
+  Availability: 99.97995 %
+  Outage      : 6327.1 s/year
+  Outage      : 1 hours, 45 mins, 27.1 secs / year
+
+Comparison:
+
+2.1 IGW EC2 gp2 Sgle-AZ.......  ███                                                             99.1024 %
+2.2 IGW EC2 io2 Sgle-AZ.......  ████████████████                                                99.3001 %
+2.3 IGW EC2 gp2 EFS Sgle-AZ...  ███                                                             99.0925 %
+2.4 ELB 2x EC2 gp3 2 AZ.......  ███████████████████████████████████████████████████████████     99.9736 %
+2.5 ELB 2x EC2 io2 2 AZ.......  ███████████████████████████████████████████████████████████     99.9763 %
+2.6 ELB 3x EC2 gp3 3 AZ.......  ████████████████████████████████████████████████████████████    99.9799 %
+
+
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                      3) Public Webserver with RDS                                      │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ 
+Model 3.1: EC2, RDS, 1 AZ
+  Availability: 98.706583 %
+  Outage      : 408163.1 s/year
+  Outage      : 4 days, 17 hours, 22 mins, 43.1 secs / year
+ 
+Model 3.2: ELB, 2x EC2, RDS, 2 AZ
+  Availability: 99.86267 %
+  Outage      : 43337.2 s/year
+  Outage      : 12 hours, 2 mins, 17.2 secs / year
+ 
+Model 3.3: ELB, 3x EC2, RDS, 2 AZ
+  Availability: 99.868983 %
+  Outage      : 41344.8 s/year
+  Outage      : 11 hours, 29 mins, 4.8 secs / year
+ 
+Model 3.4: ELB, 10x EC2 instance, RDS, 2 AZ
+  Availability: 99.869034 %
+  Outage      : 41328.8 s/year
+  Outage      : 11 hours, 28 mins, 48.8 secs / year
+ 
+Model 3.5: ELB, 2x2 EC2 instance, RDS (Cross-Region replication), 2 AZ, 2 Regions
+  Availability: 99.989811 %
+  Outage      : 3215.2 s/year
+  Outage      : 53 mins, 35.2 secs / year
+
+Comparison:
+
+3.1 EC2 RDS 1 AZ..............  ██                                                              98.7065 %
+3.2 ELB 2x EC2 RDS 2 AZ.......  ██████████████████████████████████████████████████████          99.8626 %
+3.3 ELB 3x EC2 RDS 2 AZ.......  ██████████████████████████████████████████████████████          99.8689 %
+3.4 ELB 10x EC2 RDS 2 AZ......  ██████████████████████████████████████████████████████          99.869 %
+3.5 ELB 2x2 EC2 RDS 2 AZ 2 Rgn  ████████████████████████████████████████████████████████████    99.9898 %
+
+
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                          4) Serverless website                                         │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ 
+Model 4.1: CDN, S3 (static hosting)
+  Availability: 99.8001 %
+  Outage      : 63082.3 s/year
+  Outage      : 17 hours, 31 mins, 22.3 secs / year
+ 
+Model 4.2: API-GW with Lambda Function (Lambda server side hosting)
+  Availability: 99.900025 %
+  Outage      : 31549.1 s/year
+  Outage      : 8 hours, 45 mins, 49.1 secs / year
+ 
+Model 4.3: Cloudfront, S3 (static hosting), API-Gateway with Lambda
+  Availability: 99.700325 %
+  Outage      : 94568.3 s/year
+  Outage      : 1 days, 2 hours, 16 mins, 8.3 secs / year
+ 
+Model 4.4: Cloudfront, S3 (staic hosting), API-Gateway, Lambda, DynamoDB
+  Availability: 99.690355 %
+  Outage      : 97714.6 s/year
+  Outage      : 1 days, 3 hours, 8 mins, 34.6 secs / year
+ 
+Model 4.5: Cloudfront, S3 (staic hosting), API-Gateway, Lambda, DynamoDB, 2 Regions
+  Availability: 99.999096 %
+  Outage      : 285.3 s/year
+  Outage      : 4 mins, 45.3 secs / year
+
+Comparison:
+
+4.1 CDN S3....................  ██████████████████████████                                      99.8 %
+4.2 API λ.....................  ███████████████████████████████████████████                     99.9 %
+4.3 CDN S3 API λ..............  ██████████                                                      99.7003 %
+4.4 CDN S3 API λ DynDB........  ████████                                                        99.6903 %
+4.5 CDN S3 API λ DynDB 2 Rgn..  ████████████████████████████████████████████████████████████    99.999 %
+
+
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                             5) 3-tier application with 2 tiers EC2 and RDS                             │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ 
+Model 5.1: 1 AZ
+  Availability: 98.21305 %
+  Outage      : 563907 s/year
+  Outage      : 6 days, 12 hours, 38 mins, 27 secs / year
+ 
+Model 5.2: 2 AZ zoned traffic
+  Availability: 99.854763 %
+  Outage      : 45832.4 s/year
+  Outage      : 12 hours, 43 mins, 52.4 secs / year
+ 
+Model 5.3: 2 AZ cross AZ traffic
+  Availability: 99.857304 %
+  Outage      : 45030.4 s/year
+  Outage      : 12 hours, 30 mins, 30.4 secs / year
+ 
+Model 5.4: 3 AZ cross AZ traffic
+  Availability: 99.869931 %
+  Outage      : 41045.7 s/year
+  Outage      : 11 hours, 24 mins, 5.7 secs / year
+
+Comparison:
+
+5.1 1 AZ......................  █                                                               98.213 %
+5.2 2 AZ zoned trf............  ███████████████████████████████████████████████████████████     99.8547 %
+5.3 2 AZ crsAZ trf............  ███████████████████████████████████████████████████████████     99.8573 %
+5.4 3 AZ crsAZ trf............  ████████████████████████████████████████████████████████████    99.8699 %
+
+
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                    6) 3-tier application with 2 tiers EC2, SQS workers and DynamoDB                    │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ 
+Model 6.1: LB, 2xEC2, SQS, 2x EC2, DynamoDB, 2 AZ (Multi-AZ)
+  Availability: 99.767424 %
+  Outage      : 73394 s/year
+  Outage      : 20 hours, 23 mins, 14 secs / year
+ 
+Model 6.2: LB, 2xEC2, SQS, 2x EC2, DynamoDB, 2 AZ, 2 Regions
+  Availability: 99.989459 %
+  Outage      : 3326.4 s/year
+  Outage      : 55 mins, 26.4 secs / year
+
+Comparison:
+
+6.1 LB 2xEC2 SQS 2x EC2 DynDB   ███████████                                                     99.7674 %
+6.2 LB 2xEC2 SQS 2x EC2 DynDB   ████████████████████████████████████████████████████████████    99.9894 %
+
+
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                     7) Parallelism with allocation                                     │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ 
+Model 7.1: ELB, ASG, EC2 with allocation 1/10, RDS
+  Availability: 99.980001 %
+  Outage      : 6311.1 s/year
+  Outage      : 1 hours, 45 mins, 11.1 secs / year
+ 
+Model 7.2: ELB, ASG, EC2 with allocation 2/10, RDS
+  Availability: 99.980001 %
+  Outage      : 6311.1 s/year
+  Outage      : 1 hours, 45 mins, 11.1 secs / year
+ 
+Model 7.3: ELB, ASG, EC2 with allocation 3/10, RDS
+  Availability: 99.979852 %
+  Outage      : 6358.2 s/year
+  Outage      : 1 hours, 45 mins, 58.2 secs / year
+ 
+Model 7.4: ELB, ASG, EC2 with allocation 4/10, RDS
+  Availability: 99.971296 %
+  Outage      : 9058.1 s/year
+  Outage      : 2 hours, 30 mins, 58.1 secs / year
+ 
+Model 7.5: ELB, ASG, EC2 with allocation 5/10, RDS
+  Availability: 99.892297 %
+  Outage      : 33987.6 s/year
+  Outage      : 9 hours, 26 mins, 27.6 secs / year
+ 
+Model 7.6: ELB, ASG, EC2 with allocation 6/10, RDS
+  Availability: 99.597789 %
+  Outage      : 126925.6 s/year
+  Outage      : 1 days, 11 hours, 15 mins, 25.6 secs / year
+ 
+Model 7.7: ELB, ASG, EC2 with allocation 7/10, RDS
+  Availability: 98.929341 %
+  Outage      : 337867.3 s/year
+  Outage      : 3 days, 21 hours, 51 mins, 7.3 secs / year
+ 
+Model 7.8: ELB, ASG, EC2 with allocation 8/10, RDS
+  Availability: 97.794059 %
+  Outage      : 696127.7 s/year
+  Outage      : 8 days, 1 hours, 22 mins, 7.7 secs / year
+ 
+Model 7.9: ELB, ASG, EC2 with allocation 9/10, RDS
+  Availability: 96.182383 %
+  Outage      : 1204723.5 s/year
+  Outage      : 13 days, 22 hours, 38 mins, 43.5 secs / year
+
+Comparison:
+
+7.1 ELB ASG EC2 aloc 1/10 RDS   ████████████████████████████████████████████████████████████    99.98 %
+7.2 ELB ASG EC2 aloc 2/10 RDS   ███████████████████████████████████████████████████████████     99.98 %
+7.3 ELB ASG EC2 aloc 3/10 RDS   ███████████████████████████████████████████████████████████     99.9798 %
+7.4 ELB ASG EC2 aloc 4/10 RDS   ███████████████████████████████████████████████████████████     99.9712 %
+7.5 ELB ASG EC2 aloc 5/10 RDS   ██████████████████████████████████████████████████████████      99.8922 %
+7.6 ELB ASG EC2 aloc 6/10 RDS   ██████████████████████████████████████████████████████          99.5977 %
+7.7 ELB ASG EC2 aloc 7/10 RDS   ███████████████████████████████████████████                     98.9293 %
+7.8 ELB ASG EC2 aloc 8/10 RDS   █████████████████████████                                       97.794 %
+7.9 ELB ASG EC2 aloc 9/10 RDS                                                                   96.1823 %
+
+
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                    8) Comparison between all models                                    │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Top-5 of all models:
+
+4.5 CDN S3 API λ DynDB 2 Rgn..  ████████████████████████████████████████████████████████████    99.999 %
+3.5 ELB 2x2 EC2 RDS 2 AZ 2 Rgn  ████████████████████████████████████████████████████████        99.9898 %
+6.2 LB 2xEC2 SQS 2x EC2 DynDB   ████████████████████████████████████████████████████████        99.9894 %
+1.3 IGW ELB...................  █████████████████████████████████████████████████████           99.98 %
+7.1 ELB ASG EC2 aloc 1/10 RDS   █████████████████████████████████████████████████████           99.98 %
+
+Best model of every serie of models:
+
+1.3 IGW ELB...................  █████████████████████████████████████████████████████           99.98 %
+2.6 ELB 3x EC2 gp3 3 AZ.......  █████████████████████████████████████████████████████           99.9799 %
+3.5 ELB 2x2 EC2 RDS 2 AZ 2 Rgn  ████████████████████████████████████████████████████████        99.9898 %
+4.5 CDN S3 API λ DynDB 2 Rgn..  ████████████████████████████████████████████████████████████    99.999 %
+5.4 3 AZ crsAZ trf............  ████████████████                                                99.8699 %
+6.2 LB 2xEC2 SQS 2x EC2 DynDB   ████████████████████████████████████████████████████████        99.9894 %
+7.1 ELB ASG EC2 aloc 1/10 RDS   █████████████████████████████████████████████████████           99.98 %
+
+Best availability archived:
+ 
+Model 4.5: Cloudfront, S3 (staic hosting), API-Gateway, Lambda, DynamoDB, 2 Regions
+  Availability: 99.999096 %
+  Outage      : 285.3 s/year
+  Outage      : 4 mins, 45.3 secs / year
